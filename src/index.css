@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+@theme {
+  --color-csk-yellow: #f9cd05;
+  --color-csk-yellow-rich: #e5b800;
+  --color-csk-yellow-soft: #ffe159;
+  --color-csk-gold: #b88a14;
+  --color-csk-navy: #0b1a33;
+  --color-csk-navy-deep: #071226;
+  --color-csk-charcoal: #121826;
+  --color-csk-cream: #f7f1e1;
+  --color-csk-muted-dark: #334155;
+  --color-csk-muted-light: #b6c0d1;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f9cd05;
+    color: #0b1a33;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f9cd05;
+    color: #0b1a33;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f9cd05;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #0b1a33;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Premium CSK animation utilities */
+@keyframes cskFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cskModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cskDrawerRight {
+  from {
+    opacity: 0.4;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cskShineSweep {
+  from {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-fade-up {
+  animation: cskFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: cskModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-right {
+  animation: cskDrawerRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interactive button shine & elevation */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  animation: cskShineSweep 0.65s ease;
+}
+.btn-shine:hover {
+  transform: translateY(-1px);
+}
+.btn-shine:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Hero tagline floating typewriter utilities */
+@keyframes cskFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes cskCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: cskFloat 4.2s ease-in-out infinite;
+}
+
+.animate-cursor-blink {
+  animation: cskCursorBlink 0.9s step-end infinite;
+}
+
+/* Championship heading gold shine sweep */
+@keyframes cskGoldSweep {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+@keyframes cskTrophyGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(249, 205, 5, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 229, 102, 0.65));
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #d4a017 0%,
+    #f9cd05 26%,
+    #fff4b8 48%,
+    #f9cd05 64%,
+    #c8920a 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cskGoldSweep 4.8s linear infinite;
+}
+
+.trophy-glow {
+  animation: cskTrophyGlow 3.6s ease-in-out infinite;
+}
+
+/* Subtle diagonal shine across championship cards on hover */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 232, 133, 0.24),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 15;
+}
+.card-shine:hover::after {
+  animation: cskShineSweep 0.85s ease;
+}
+
+/* Championship card entrance on scroll */
+.trophy-reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+.trophy-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.trophy-reveal.is-visible:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+.hero-tagline-text {
+  color: #f9cd05;
+  text-shadow: 0 0 18px rgba(249, 205, 5, 0.25);
+}
+
+/* Featured legends left-to-right stable reveal (no clip-path repaint flicker) */
+.legends-sweep-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.legends-sweep-line.is-visible {
+  transform: scaleX(1);
+}
+
+@keyframes cskLegendSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.legend-enter-wrap {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0);
+  backface-visibility: hidden;
+}
+.legend-enter-wrap.is-visible {
+  animation: cskLegendSlideIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.legend-enter-wrap.is-settled {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Iconic rivalries right-to-left staggered reveal */
+@keyframes cskRivalrySlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(54px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rivalry-enter-wrap {
+  opacity: 0;
+  transform: translate3d(54px, 0, 0);
+  backface-visibility: hidden;
+}
+.rivalry-enter-wrap.is-visible {
+  animation: cskRivalrySlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.rivalry-enter-wrap.is-settled {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Closing tagline bottom-to-top reveal above footer */
+@keyframes cskClosingRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.closing-tagline-reveal {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0);
+  backface-visibility: hidden;
+}
+.closing-tagline-reveal.is-visible {
+  animation: cskClosingRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.closing-tagline-reveal.is-settled {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.closing-glow-text {
+  color: #f9cd05;
+  text-shadow: 0 0 26px rgba(249, 205, 5, 0.32), 0 2px 0 rgba(7, 18, 38, 0.85);
+}
+
+/* Refined yellow & navy museum scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1a33;
+}
+::-webkit-scrollbar-thumb {
+  background: #f9cd05;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e5b800;
+}
+
+/* Cinematic Intro Video -> Golden Light -> Homepage Emergence */
+@keyframes cskIntroVideoFade {
+  0% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cskIntroDarkVeil {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.78;
+  }
+  48% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cskIntroGoldenGlow {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  18% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.78);
+  }
+  46% {
+    opacity: 0.62;
+    transform: translate3d(0, 0, 0) scale(1.12);
+  }
+  72% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0) scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.55);
+  }
+}
+
+.intro-video-stage {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.intro-golden-orb {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 232, 118, 0.72) 0%,
+    rgba(249, 205, 5, 0.44) 30%,
+    rgba(212, 160, 23, 0.16) 56%,
+    rgba(11, 26, 51, 0) 76%
+  );
+  transform: translate3d(0, 0, 0) scale(0.7);
+  backface-visibility: hidden;
+}
+
+.intro-transition-active .intro-video-stage {
+  will-change: opacity;
+  animation: cskIntroVideoFade var(--intro-dur, 2200ms) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.intro-transition-active .intro-dark-veil {
+  will-change: opacity;
+  animation: cskIntroDarkVeil var(--intro-dur, 2200ms) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.intro-transition-active .intro-golden-orb {
+  will-change: opacity, transform;
+  animation: cskIntroGoldenGlow var(--intro-dur, 2200ms) cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.intro-dur-full {
+  --intro-dur: 2200ms;
+}
+
+.intro-dur-skip {
+  --intro-dur: 950ms;
+}
+

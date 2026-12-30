@@ -1,0 +1,6 @@
+{
+  "name": "CSK ERA",
+  "description": "The complete unofficial Chennai Super Kings historical archive documenting every season, player, record, rivalry, jersey, and memorable moment from 2008 to 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

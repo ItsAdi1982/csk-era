@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#0B1A33"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="#F9CD05"/>
+  <path d="M32 14 L38 22 L47 22 L41 29 L43 39 L32 34 L21 39 L23 29 L17 22 L26 22 Z" fill="#0B1A33"/>
+  <text x="32" y="53" text-anchor="middle" font-family="Georgia, serif" font-weight="800" font-size="13" fill="#0B1A33">CSK</text>
+</svg>
